@@ -1,3 +1,206 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+/* =========================
+   Kage-Ten Quartz Theme
+   Dark mode optimized
+========================= */
+
+/* ---------- LIGHT MODE ---------- */
+:root[saved-theme="light"] {
+  --light: #f5efe2;
+  --lightgray: #e5dcc8;
+  --gray: #8c7f68;
+  --darkgray: #4f4334;
+  --dark: #241d14;
+
+  --secondary: #9b6a22;
+  --tertiary: #6c4bb8;
+
+  --highlight: rgba(155, 106, 34, 0.12);
+  --textHighlight: rgba(108, 75, 184, 0.12);
+}
+
+/* ---------- DARK MODE ---------- */
+:root[saved-theme="dark"] {
+  --light: #080d18;
+  --lightgray: #111827;
+  --gray: #7b8698;
+  --darkgray: #c8d0db;
+  --dark: #ece6d8;
+
+  --secondary: #d8a63f;
+  --tertiary: #9d6cff;
+
+  --highlight: rgba(157, 108, 255, 0.14);
+  --textHighlight: rgba(216, 166, 63, 0.15);
+}
+
+/* ---------- GLOBAL ---------- */
+
+body {
+  background: var(--light);
+  color: var(--dark);
+  transition: all 0.2s ease;
+}
+
+/* ---------- SIDEBARS ---------- */
+
+.left.sidebar {
+  background: var(--lightgray);
+  border-right: 1px solid rgba(157, 108, 255, 0.18);
+}
+
+.right.sidebar {
+  background: var(--lightgray);
+  border-left: 1px solid rgba(157, 108, 255, 0.12);
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.center,
+article {
+  background: transparent;
+}
+
+/* ---------- HEADERS ---------- */
+
+h1 {
+  color: var(--secondary);
+  letter-spacing: -0.03em;
+  text-shadow:
+    0 0 8px rgba(216,166,63,0.3),
+    0 0 18px rgba(157,108,255,0.25);
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--dark);
+}
+
+:root[saved-theme="dark"] h2,
+:root[saved-theme="dark"] h3 {
+  color: #f0e6cf;
+}
+
+/* ---------- LINKS ---------- */
+
+a {
+  color: var(--secondary);
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+a:hover {
+  color: var(--tertiary);
+  text-shadow: 0 0 10px rgba(157, 108, 255, 0.45);
+}
+
+/* ---------- EXPLORER ---------- */
+
+.explorer,
+.explorer-content,
+.explorer-content ul,
+.explorer-content li {
+  color: var(--dark);
+}
+
+.explorer-content li {
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.explorer-content li:hover {
+  background-color: var(--highlight);
+  box-shadow:
+    inset 0 0 10px rgba(157,108,255,0.18),
+    0 0 4px rgba(157,108,255,0.08);
+}
+
+.explorer-content a {
+  color: var(--dark);
+}
+
+.explorer-content a:hover {
+  color: var(--tertiary);
+}
+
+/* ---------- SEARCH ---------- */
+
+input[type="search"],
+.search > .search-button {
+  background: rgba(255,255,255,0.04);
+  color: var(--dark);
+  border: 1px solid rgba(157, 108, 255, 0.35);
+  border-radius: 6px;
+}
+
+input[type="search"]::placeholder {
+  color: var(--gray);
+}
+
+/* ---------- GRAPH / TOC ---------- */
+
+.graph,
+.graph-outer,
+.toc,
+.table-container {
+  color: var(--dark);
+}
+
+.graph {
+  backdrop-filter: blur(3px);
+  box-shadow: inset 0 0 12px rgba(157,108,255,0.08);
+}
+
+.graph h3,
+.toc h3 {
+  color: var(--secondary);
+}
+
+/* ---------- RULES ---------- */
+
+hr {
+  border-color: var(--gray);
+  opacity: 0.25;
+}
+
+/* ---------- CODE ---------- */
+
+code {
+  background: var(--highlight);
+  color: var(--dark);
+  border-radius: 4px;
+  padding: 0.1rem 0.25rem;
+}
+
+pre {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(157, 108, 255, 0.15);
+  border-radius: 8px;
+}
+
+/* =========================
+   FULL HEIGHT ATMOSPHERE
+========================= */
+
+:root[saved-theme="dark"] .center,
+:root[saved-theme="dark"] main,
+:root[saved-theme="dark"] .page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(157, 108, 255, 0.13), transparent 30%),
+    radial-gradient(circle at 70% 35%, rgba(216, 166, 63, 0.08), transparent 26%),
+    radial-gradient(circle at 45% 80%, rgba(90, 40, 140, 0.14), transparent 34%),
+    linear-gradient(180deg, #080d18 0%, #0b1020 100%);
+}
+
+:root[saved-theme="light"] .center,
+:root[saved-theme="light"] main,
+:root[saved-theme="light"] .page {
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, #f5efe2 0%, #efe4d1 100%);
+}
